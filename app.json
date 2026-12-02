@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "csc457p2",
+    "name": "SnapNotes",
     "slug": "csc457p2",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -19,6 +19,21 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow SnapNotes to use the camera for your profile photo."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow SnapNotes to use your location for notes and weather."
+        }
+      ],
+      "expo-font"
+    ]
   }
 }

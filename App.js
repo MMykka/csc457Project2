@@ -1,20 +1,36 @@
+import 'react-native-gesture-handler';
+import { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { PaperProvider, ActivityIndicator } from 'react-native-paper';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from './firebaseConfig';
+import { theme, navTheme } from './src/theme';
+import AppNavigator from './src/navigation/AppNavigator';
 
 export default function App() {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  // Listen to Firebase login / logout
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (u) => {
+      setUser(u);
+      setLoading(false);
+    });
+    return unsubscribe;
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+    <PaperProvider theme={theme}>
+      <NavigationContainer theme={navTheme}>
+        {loading ? (
+          <ActivityIndicator style={{ flex: 1 }} size="large" />
+        ) : (
+          <AppNavigator user={user} />
+        )}
+      </NavigationContainer>
       <StatusBar style="auto" />
-    </View>
+    </PaperProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
